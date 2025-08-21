@@ -1,0 +1,107 @@
+#INTRO
+
+This is a project on my family business i.e. Shri Dashmesh Motor Stores(SDMS). We provide counter-sales of spare parts for four wheelers and automobiles.
+
+This project is developed to introduce our retail shop and it's products to a newer market to increase our reach and business. It is an E-Commerce website where the spare parts will be available online for buyers to purchase. Buyers can check for products and their availability and can get them delivered if ordered.
+
+This project will be a free product and accessible by all users online. Our website will provide a dashboard for Enterprise Resource Planning. It can be used for maintaining purchase or sales ledgers of the firm, managing the inventory and orders.
+This dashboard will only be accessible after user authentication to retain confidentiality. Unique barcodes will be generated for each product which can be used to scan as when the company has the funds for the integrated barcode scanning system. Upon scanning, the inventory will be auto updated(added/removed) or check for the stock availability.
+
+Coming to the user's perspective, they can easily store their car details, hence filtering the products and services catered to their interest. There are several categories of car parts ranging from external body framework to internal engine/wiring essentials. Information regarding each category: when is the need for the spare part to be changed, what signs/behavior of the vehicle indicate, and what can be the possible fixes, is provided exclusively for customer benefit. Every detail about the company and it's terms are provided displaying transparency and ensuring no hidden claims by the company or it's executives.
+
+Hereby, both the customer and the company would be benefited by this system. Keeping tracks of the orders even at the user's end by receiving emails upon order confirmation. 
+
+
+
+
+#ABSTRACT
+
+The E commerce website of SDMS is focused on increasing the brand visibility, reach and customer interaction of the company. This site enables customers to shop more effectively with the aid of an user-friendly system and timely updates that give them the information about checkout/delivery process.
+
+The platform features a UI to navigate through different categories of automobile spare parts. 
+
+To enhance user convenience, the website allows customers to make payments through regulated and secure means. All active Contact Information has been provided allowing customers to Contact Us at any time for any required assistance .
+
+Any potential vendor who is willing to sell their products online can even incorporate with the company's policies and do business under SDMS. This site transforms the buying and selling of automobile spare parts in a manner that is beneficial to the customers, the parent company(SDMS) and also the any other sellers/vendors incorporated in this business network.
+
+With the addition of real time notifications, users will be able to stay updated about the restocking of various products and the status of their current orders. The use of secure payment gateways that are encrypted for safe transactions helps to build trust and confidence.
+
+The Instagram Handle of the company is also embedded into the website where the company posts about various updates and any upcoming deals/offers. This Social Media integration enhances brand engagement, enabling customers to share reviews, recommendations, and experiences within their networks. Customers can also confront with genuine buyers and learn about their experience with the company. 
+
+
+#EXISTING SYSTEM
+
+At present, customers willing to buy spare parts for their automobiles have to physically visit the stores. Taking this interaction online can help in various ways like comparing prices across multiple websites and sellers. Purchasing spare parts is done primarily through offline stores or local dealerships, which greatly restricts access and range of products. Customers frequently have to go from one shop to another to search for the specific parts needed for their vehicles while checking price differences and availability of stocks.
+
+A serious challenge within the existing structure is lack of a single source where customers can easily search for products, check inventory, and monitor order status. Most customers still visit shops directly or call the shop which is both inefficient and eats up a lot of time.
+
+Moreover, sales representatives in offline stores can only provide suggestions based on their understanding, not exactly what is customized for the customer. The executive expert in a specific department may not have complete knowledge about various parts/problems faced by differing customers which is not the case with the website. With certain surfing and exploration into the website, buyer can gain any knowledge they need.
+
+Traditional methodologies also lack numerous options when it comes to payment methods. A lot of merchants that fit into this category still utilize cash payments or card payments that do not have the security of advanced digital gateways. Even if they use secure PoS(Point of Sale) Machines, they may need to charge extra processing charges.
+
+
+Using e-commerce has become widespread since the pandemic.
+
+
+#PROPOSED SYSTEM
+
+The need for online sales and a market that can reach multiple users without geographical restrictions has grown evermore since the pandemic. It has become inevitable after witnessing the lockdown that just relying on in-store sales won't suffice the business' survival in the market.
+
+The proposed E-commerce website for the company is intended to sell and manage automobile spare parts online by creating a central and smart online marketplace. To overcome the shortcomings of the current system, the marketplace will incorporate real-time inventory management for admins, and an efficient order management system.
+
+Key features of the proposed system include:
+
+User & Admin Dashboards – The platform will feature separate dashboards for customers and administrators. Users can view products, control orders, and check the status of their shipments, while admins can monitor the stock, process orders, and perform sales analysis.
+
+Seamless Shopping Experience – Customers can add items to their shopping cart or wishlist to deal with later and then continue to the checkout phase of completing their order.
+
+Unique Barcode generation for products aids in inventory tracking and reducing manual paperwork and errors. Additionally, Pivot charts will help analyze sales and are visually appealing and easily understandable. Hence, helping the business formulate strategies based on laid-down facts and market conditions, eliminating intuitive business decisions.
+
+Provision of Customer Support and Contact information strengthens trust and in turn maintaining Goodwill of the Company. Social Media being the widest source of communication and information sharing, enhances user engagement and can also serve as an open survey of the market to the company.
+
+
+#PROBLEM DEFINTION
+
+In the automobile spare parts industry, finding the right components for vehicles can be a time-consuming and inefficient task. Customers often face challenges in identifying compatible spare parts, which can lead to incorrect purchases and extra costs. Offline methods of this business transaction can involve visiting multiple stores with low knowledge, encountering low stock availability leading to incorrect purchases.
+
+The stock is checked and reported usually at the end of the day or even in a course of few days within small businesses. The absence of real-time inventory updates results in customers placing orders just to find out that the product is out of stock. 
+
+Many existing platforms do not offer intelligent search and filtering options, making it hard for users to quickly find products that fit their specific vehicle model.
+
+Another significant issue is the lack of complete product visualization. The main fear about buying products online is their quality and authenticity. With clear product images, specifications, and detailed descriptions, this fear can be eliminated. 
+
+From a business Point of View, manual inventory and order management can be a tiresome task which can end up with multiple human errors even after being careful. Transferring this manual handling to computerized workflow can reduce mistakes, save time and enhance productivity.
+
+
+
+#Future Enhancement
+
+When the business has enough funds to invest into a newer system, they can lock their money in a barcode scanner ensuring visible ROI as it would automate inventory manipulation reducing human requirement for the task.
+
+AI can be used to predict when the vehicle would require servicing and maintenance based on vehicle history and kilometers driven.
+
+Mechanics can use AI-powered Tools to diagnose any vehicle issues based on symptoms and behavior.
+
+Integrate the website with RTO databases or APIs to lookup Registration/License Plate numbers of the registered cars. This would help the fetch the vehicle details and filtering the products according to model and make of the vehicle.
+
+Create open/public databases which would grow into bigger datasets eventually. Once the database has enough information, there won't be a need for purchasing datasets from third-party suppliers.
+
+
+
+#Reqs Specs
+
+Functional Requirements:
+
+The system should allow the admin to add, update, delete, and track products in the inventory.
+The system should display real-time stock availability and pricing details for all spare parts.
+Customers should be able to add products to the cart, wish-list, and checkout securely.
+The admin dashboard should display order history with filtering and sorting options.
+The system should record and manage order details, including order status updates.
+
+Non-Functional Requirements
+
+The platform should have a user-friendly interface for seamless navigation.
+The system should be secure, implementing encryption protocols for user data and transactions.
+The website should be mobile-responsive for an optimized experience on different devices.
+The system should handle sessions seamlessly and retain user activity across multiple sessions.
+The database should efficiently store product, user, and order details, ensuring quick retrieval.

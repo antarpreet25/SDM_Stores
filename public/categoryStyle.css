@@ -1,0 +1,105 @@
+/* styles.css */
+:root {
+    --navy: #1A2238;
+    --lilac: #9DAAF2;
+    --orange: #FF6A3D;
+    --beige: #F4DB7D;
+    --red: red;
+    --blue: blue;
+    --green: green;
+    --yellow: yellow;
+}
+
+body {
+    background-image: url(/Images/TYprojBG.jpg);
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-size: cover;
+    overflow-x: hidden;
+}
+
+.categoryBody{
+    padding-top: 100px;
+}
+.productTitle{
+    padding-bottom: 25px;
+    padding-top: 15px;
+    color: #f5f5f5;
+}
+
+
+.card{
+    /* width: 250px;
+    height: 250px; */
+    margin-bottom: 50px;
+    opacity: 0.8;
+}
+.card:hover{
+    box-shadow: 23px 9px 75px -15px cornsilk;
+}
+.card-img-top{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.card-title{
+    text-align: center;
+    font-size: x-large;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.reveal-upper {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+}
+.reveal-upper.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.abt-txt .col-sm-8{
+    background-color: #f5f5f5;
+    opacity: 0.8;
+}
+
+
+.footer {
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    background-color: #35424a;
+    opacity: 0.8;
+    padding: 10px 0; /* Adjust padding as needed */
+}
+
+.instagram-media {
+    max-width: 100%;
+    overflow: hidden;
+    height: 875px; /* Adjust height as needed */
+}
+
+.abt-footer {
+    color: cornsilk;
+    margin-top: 150px;
+    box-sizing: border-box;
+}
+
+.abt-footer-col em {
+    display: block;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.abt-footer-col :first-child {
+    font-size: x-large;
+}

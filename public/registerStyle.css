@@ -1,0 +1,132 @@
+:root{
+    --navy:#1A2238;
+    --lilac:#9DAAF2;
+    --orange:#FF6A3D;
+    --beige:#F4DB7D;
+}
+body{
+    background: linear-gradient(to top right, #9DAAF2, #FF6A3D) !important;
+    display: flex;
+    height: 695px;
+    justify-content: center;
+    background-size: cover;
+    overflow-x: hidden;
+}
+@keyframes slide-left {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Animation for sliding right */
+@keyframes slide-right {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Classes for animation */
+.slide-left {
+    animation: slide-left 0.3s ease-out forwards;
+}
+
+.slide-right {
+    animation: slide-right 0.3s ease-out forwards;
+}
+
+.outer-div{
+    width: 850px;
+    display:flex;
+    margin-top: 150px;
+}
+.in-seem,.in-seem-card{
+    width: 425px;
+    position: relative;
+}
+
+
+
+.login-hidden-div,.signup-div{
+    position: absolute;
+    top: 0;
+    display: none;
+}
+.login-div,.signup-div,.login-hidden-div,.signup-hidden-div{
+    border-radius: 5px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8);
+    width: 425px;
+    text-align: center;
+    padding: 50px 25px 50px 25px;
+}
+.login-div,.signup-div{
+    padding: 52px 25px 52px 25px;
+    background-color: white;
+    transform: translateX(0);
+}
+.login-hidden-div,.signup-hidden-div{
+    background-color: crimson;
+    color: #faf9f6;
+}
+
+.forgot-pass{
+    text-decoration: none;
+    color: rgb(100, 99, 99);
+}
+.login-btn,.hidden-btn{
+    background-color: crimson;
+    width: 150px;
+    padding: 15px 0 15px 0;
+    border: 0.5px lightgray solid;
+    color: white;
+    border-radius: 30px;
+}
+.login-btn{
+    margin-top: 17px;
+}
+.signup-btn{
+    margin-top:22px;
+}
+.hidden-btn{
+    background-color: white;
+    color: crimson;
+}
+
+.is-invalid {
+    border-color: red;
+}
+
+.invalid-feedbac {
+    color: red;
+    opacity: 0;
+}
+
+.is-invalid + .invalid-feedbac {
+    display: block;
+}
+
+
+.icons {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: black;
+}
+
+.fa-eye-slash,.fa-eye{
+    display: none;
+    opacity: 0;
+}
+
+
+

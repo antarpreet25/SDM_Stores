@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razorpay Checkout</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        /* Center the container */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .order-details {
+            text-align: left;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+
+        .order-details p {
+            margin: 5px 0;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #3399cc;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #proceed-button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        #proceed-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Confirm Payment</h2>
+        <div class="order-details">
+            <p><strong>Order ID:</strong> <span id="order-id"></span></p>
+            <p><strong>Name:</strong> <span id="user-name"></span></p>
+            <p><strong>Email:</strong> <span id="user-email"></span></p>
+            <p><strong>Amount:</strong> ₹<span id="order-amount"></span></p>
+        </div>
+
+        <div class="spinner" id="loading-spinner"></div>
+
+        <button id="proceed-button">Proceed to Payment</button>
+    </div>
+
+    <script>
+        // Get order details from URL
+        const params = new URLSearchParams(window.location.search);
+        const order_id = params.get("order_id");
+        const name = params.get("name");
+        const email = params.get("email");
+        const amount = params.get("amount");
+
+        // Display order details
+        document.getElementById("order-id").textContent = order_id || "N/A";
+        document.getElementById("user-name").textContent = name || "N/A";
+        document.getElementById("user-email").textContent = email || "N/A";
+        document.getElementById("order-amount").textContent = amount ? (amount/1).toFixed(2) : "N/A";
+
+        if (!order_id || !name || !email || !amount) {
+            alert("Invalid payment request.");
+            window.location.href = "/cart";
+        }
+
+        // Initialize Razorpay
+        const options = {
+            key: "rzp_test_ijkzQvrKSUea6O", // Replace with your Razorpay Key
+            amount: amount, // Amount in paise
+            currency: "INR",
+            name: "SDMS",
+            description: "Order Payment",
+            order_id: order_id,
+            handler: async function (response) {
+                try {
+                    // Show loading spinner
+                    document.getElementById("loading-spinner").style.display = "block";
+
+                    // Verify payment in backend
+                    const verifyResponse = await fetch("/verify-payment", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(response),
+                        credentials: "include" // ✅ Ensure session is sent
+                    });
+
+                    const verifyResult = await verifyResponse.json();
+                    if (verifyResult.success) {
+                        alert("Payment successful! Your order has been placed.");
+                        window.location.href = "/cart/order-success";
+                    } else {
+                        alert("Payment verification failed. Please contact support.");
+                        window.location.href = "/cart";
+                    }
+                } catch (error) {
+                    console.error("Payment verification error:", error);
+                    alert("An error occurred during payment verification.");
+                    window.location.href = "/cart";
+                }
+            },
+            prefill: { name, email },
+            theme: { color: "#3399cc" },
+            modal: {
+                backdropclose: false, // Prevent accidental close
+                escape: false, // Disable ESC key close
+                width: "60%", // Reduce size of payment modal
+                height: "80%"
+            }
+        };
+
+        document.getElementById("proceed-button").addEventListener("click", function() {
+            const rzp1 = new Razorpay(options);
+            rzp1.open();
+            
+            // Hide button and show loading spinner
+            document.getElementById("proceed-button").style.display = "none";
+            document.getElementById("loading-spinner").style.display = "block";
+
+            // Handle Payment Failure
+            rzp1.on("payment.failed", function (response) {
+                alert("Payment failed: " + response.error.description);
+                window.location.href = "/cart";
+            });
+        });
+
+        // Hide spinner initially
+        document.getElementById("loading-spinner").style.display = "none";
+    </script>
+</body>
+</html>

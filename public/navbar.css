@@ -1,0 +1,116 @@
+:root {
+    --navy: #1A2238;
+    --lilac: #9DAAF2;
+    --orange: #FF6A3D;
+    --beige: #F4DB7D;
+    --red: red;
+    --blue: blue;
+    --green: green;
+    --yellow: yellow;
+}
+
+body {
+    background-image: url(/Images/TYprojBG.jpg);
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-size: cover;
+    overflow-x: hidden;
+    /* border: 2px solid crimson; */
+}
+
+
+.top-bar {
+    position: relative;
+    overflow: visible !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.img-div img {
+    border-radius: 50%;
+    width: 60px;
+}
+
+.logo-txt {
+    font-size: 24px;
+    font-weight: bold;
+    color: #f5f5f5;
+}
+.brand-text a{
+    text-decoration: none;
+}
+
+/* ===== Icon Styles ===== */
+.icon-container {
+    display: flex;
+    align-items: center;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+}
+
+.icon-with-dropdown {
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+    display: flex; 
+    align-items: center;
+    justify-content: flex-start;
+    margin: 0 !important;
+    padding: 0px !important;
+    width: 85px;
+}
+
+.icon-with-dropdown i {
+    position: absolute;
+    font-size: 24px;
+    color: whitesmoke; /* Default color */
+    transition: color 0.2s ease;
+}
+
+/* Unique Hover Colors */
+.icon-with-dropdown[data-dropdown="house"]:hover i { color: #FF6B6B; } /* Red */
+.icon-with-dropdown[data-dropdown="search"]:hover i { color: #4ECDC4; } /* Teal */
+.icon-with-dropdown[data-dropdown="cart"]:hover i { color: #45B7D1; } /* Blue */
+.icon-with-dropdown[data-dropdown="user"]:hover i { color: #96CEB4; } /* Green */
+
+/* Active State Colors */
+.icon-with-dropdown.active[data-dropdown="house"] i { color: #FF4757; }
+.icon-with-dropdown.active[data-dropdown="search"] i { color: #2D9B92; }
+.icon-with-dropdown.active[data-dropdown="cart"] i { color: #2E8DB4; }
+.icon-with-dropdown.active[data-dropdown="user"] i { color: #7DBF9E; }
+
+/* ===== Dropdown Styles ===== */
+.dropdown {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    min-width: 180px;
+    z-index: 9999;
+}
+
+.dropdown a {
+    display: block;
+    padding: 12px 16px;
+    color: #444;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.dropdown a:hover {
+    background: #f8f9fa;
+}
+
+/* Show Dropdown */
+.icon-with-dropdown.active .dropdown {
+    opacity: 1;
+    visibility: visible;
+    position: absolute;
+    top: 125%;
+    transform: translateX(25%);
+    transform: translateY(25%);
+}

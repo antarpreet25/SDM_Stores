@@ -1,0 +1,298 @@
+:root {
+    --navy: #1A2238;
+    --lilac: #9DAAF2;
+    --orange: #FF6A3D;
+    --beige: #F4DB7D;
+    --red: red;
+    --blue: blue;
+    --green: green;
+    --yellow: yellow;
+}
+
+body {
+    background-image: url(/Images/TYprojBG.jpg);
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-size: cover;
+    overflow-x: hidden;
+}
+
+
+.disc_div{
+    position: absolute;
+    top: 175px;
+    left: 65px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+.disc_txt{
+    margin-bottom: 20px;
+}
+.disc_sub-txt{
+    margin-top: 0;
+    word-spacing: 10px;
+    margin-left: 50px;
+    font-size: 15px;
+    color: rgb(248, 184, 64);
+}
+.disc_span{
+    color: crimson;
+}
+
+.cdown{
+    position: absolute;
+    top: 290px;
+    right: 65px;
+    text-transform: uppercase;
+    color: black;
+}
+
+.countdown {
+    display: flex;
+    gap: 15px;
+    font-size: 2rem;
+    position: absolute;
+    top: 380px;
+    right: 65px;
+}
+.time-box div{
+    padding-right: 10px;
+    background-color: crimson;
+    opacity: 0.6;
+    text-align: center;
+}
+.time-box span {
+    font-size: 1rem;
+    margin-top: 5px;
+    color: rgb(248, 184, 64);
+}
+
+
+
+.card{
+    width: 300px;
+    height: 275px;
+    margin-bottom: 50px;
+    opacity: 0.8;
+}
+.cat-card{
+    margin-top: 800px;
+}
+.card-img-top{
+    width: 175px;
+    margin-left: 65px;
+    margin-bottom: 25px;
+}
+.card-title{
+    text-align: center;
+    font-size: larger;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.reveal-upper {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+}
+.reveal-upper.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+.search-container {
+    background-color: brown;
+    padding-top: 25px;
+    padding-bottom: 25px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.search-container select, 
+.search-container input, 
+.search-container button {
+    height: 60px;
+    border: none;
+    border-radius: 5px;
+    padding: 0 10px;
+    font-size: 16px;
+}
+
+.search-container select {
+    background-color: #f5f5f5;
+}
+
+.search-container input {
+    background-color: #ececec;
+    text-align: center;
+}
+
+.search-container button {
+    background-color: darkorange;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-container button:hover {
+    background-color: rgba(255, 140, 0, 0.888);
+}
+
+.number-plate-container {
+    display: flex;
+    align-items: center;
+    background-color: lightgray;
+    border-radius: 5px;
+    padding: 0 10px;
+    margin-right: 15px;
+    box-shadow: 0px 0px 8px gray;
+}
+
+.number-plate-container img {
+    height: 25px;
+}
+
+.number-plate-container input {
+    border: none;
+    outline:none;
+    background-color: transparent;
+    flex: 1;
+    text-align: left;
+    font-size: 20px;
+    width: 200px;
+}
+
+.number-plate-container input :focus{
+    border: none;
+    outline: none;
+}
+.numPlate_search-btn{
+    background-color: #009acd;
+    border: none;
+}
+.numPlate_search-btn:hover{
+    background-color: #009acdd7;
+}
+
+
+.section-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #f5f5f5;
+}
+
+.section-title span {
+    color: darkorange;
+}
+
+.view-all {
+    font-size: 14px;
+    font-weight: bold;
+    color: #f5f5f5;
+    cursor: pointer;
+}
+
+.brand-col {
+    background-color: white;
+}
+
+.brand-logos img {
+    height: 175px;
+}
+
+
+.popular-car-makers {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.car-maker {
+    background-color: #f8f9fa;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+    font-weight: bold;
+    color: #0b347e;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.car-maker:hover {
+    background-color: #00c0ff;
+    color: white;
+}
+
+.support-button {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background-color: red;
+    color: white;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    cursor: pointer;
+}
+
+.footer {
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    background-color: #35424a;
+    opacity: 0.8;
+    padding: 10px 0; /* Adjust padding as needed */
+}
+
+.instagram-media {
+    max-width: 100%;
+    overflow: hidden;
+    height: 875px; /* Adjust height as needed */
+}
+
+.abt-footer {
+    color: #f5f5f5;
+    margin-top: 150px;
+    box-sizing: border-box;
+}
+
+.abt-footer-col em {
+    display: block;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+
+.abt-footer-col :first-child {
+    font-size: x-large;
+}
+
+
+.abt-footer-col a{
+    text-decoration: none;
+    color: #f5f5f5;
+    text-align: center;
+    margin-bottom: 25px;
+}

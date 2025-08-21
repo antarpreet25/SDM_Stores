@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/dashboardStyles.css">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Dashboard</h2>
+                <button id="closeSidebar" class="btn-icon">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <nav>
+                <ul>
+                    <li>
+                        <a href="#" data-section="orders" class="active">
+                            <i data-feather="shopping-cart"></i> 
+                            Order Management
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-section="inventory">
+                            <i data-feather="package"></i> 
+                            Inventory Management
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <button id="toggleSidebar" class="btn-icon">
+                    <i data-feather="menu"></i>
+                </button>
+                <h1 id="sectionTitle">Order Management</h1>
+            </header>
+
+            <section id="ordersSection" class="content-section">
+                <div class="actions">
+                    <input type="text" id="searchOrders" placeholder="Search orders..." class="search-input">
+                
+                    <!-- Sorting Dropdown -->
+                    <select id="sortOrders">
+                        <option value="date_desc">Newest First</option>
+                        <option value="date_asc">Oldest First</option>
+                        <option value="orderNumber_asc">Order Number (Ascending)</option>
+                        <option value="orderNumber_desc">Order Number (Descending)</option>
+                        <option value="status_asc">Delivered First</option>
+                        <option value="status_desc">Pending First</option>
+                    </select>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order Number</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Products & Count</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderTableBody">
+                        <% orders.forEach(order => { %>
+                            <tr class="order-row">
+                                <td><%= order.orderNumber %></td> 
+                                <td class="order-customer"><%= order.user.email %></td>  
+                                <td><%= new Date(order.createdAt).toISOString().split("T")[0] %></td>
+                                <td class="order-status"><%= order.status %></td>
+                                <td class="products-td">
+                                    <ul>
+                                        <% order.items.forEach(item => { %>
+                                            <li>
+                                                <%= item.product.name %> - 
+                                                $<%= item.product.price.toFixed(2) %> × <%= item.quantity %>
+                                            </li>
+                                        <% }) %>
+                                    </ul>
+                                </td>
+                                <td>₹<%= order.totalAmount.toFixed(2) %></td>
+                                <td>
+                                    <% if (order.status === 'Pending') { %>
+                                        <button class="update-status" data-id="<%= order._id %>">Mark as Delivered</button>
+                                    <% } else { %>
+                                        <span class="delivered-text">Delivered</span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>                
+            </section>
+
+            <section id="inventorySection" class="content-section hidden">
+                <div class="actions">
+                    <input type="text" placeholder="Search inventory..." class="search-input">
+                    <button class="btn-primary">Add New Item</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>In Stock</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% products.forEach(product => { %>
+                            <tr>
+                                <td><%= product._id %></td>
+                                <td><%= product.name %></td>
+                                <td><%= product.categoryName || 'N/A' %></td>
+                                <td><%= product.quantity || 0 %></td>
+                                <td>₹<%= product.price.toFixed(2) %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </section>
+            
+
+    <div class="sales-dashboard">
+        <div class="filters">
+            <label for="dateRange">Date:</label>
+            <input type="date" id="startDate"> to
+            <input type="date" id="endDate">
+            <button onclick="fetchSalesData()">Apply</button>
+        </div>
+        
+    
+        <div class="sales-snapshot">
+            <div class="snapshot-item">
+                Total Orders: <span id="totalOrders">0</span>
+            </div>
+            <div class="snapshot-item">
+                Units Sold: <span id="unitsSold">0</span>
+            </div>
+            <div class="snapshot-item">
+                Revenue: <span id="totalRevenue">₹0.00</span>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <canvas id="salesChart"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.querySelector('.sidebar');
+            const toggleSidebarBtn = document.getElementById('toggleSidebar');
+            const closeSidebarBtn = document.getElementById('closeSidebar');
+            const sectionTitle = document.getElementById('sectionTitle');
+            const navLinks = document.querySelectorAll('.sidebar nav ul li a');
+            const contentSections = document.querySelectorAll('.content-section');
+
+    // Toggle sidebar on mobile
+    toggleSidebarBtn.addEventListener('click', function() {
+        sidebar.classList.toggle('open');
+    });
+
+    closeSidebarBtn.addEventListener('click', function() {
+        sidebar.classList.remove('open');
+    });
+
+    // Handle navigation
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const sectionId = this.getAttribute('data-section');
+            
+            // Update active link
+            navLinks.forEach(navLink => navLink.classList.remove('active'));
+            this.classList.add('active');
+
+            // Show corresponding section
+            contentSections.forEach(section => {
+                if (section.id === `${sectionId}Section`) {
+                    section.classList.remove('hidden');
+                    sectionTitle.textContent = this.textContent.trim();
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+
+            // Close sidebar on mobile after navigation
+            if (window.innerWidth <= 768) {
+                sidebar.classList.remove('open');
+            }
+        });
+    });
+
+    // Initialize Feather icons
+    feather.replace();
+});
+
+
+        document.getElementById("sortOrders").addEventListener("change", function() {
+        const selectedSort = this.value;
+        window.location.href = `?sort=${selectedSort}`;
+        });
+
+        // Pre-select dropdown based on current URL sort option
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentSort = urlParams.get("sort") || "date_desc";
+        document.getElementById("sortOrders").value = currentSort;
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".update-status").forEach(button => {
+        button.addEventListener("click", function () {
+            const orderId = this.getAttribute("data-id");
+
+            fetch(`/dashboard/updateStatus/${orderId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: "Delivered" })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.querySelector(`#status-${orderId}`).innerText = "Delivered";
+                    this.outerHTML = '<span class="delivered-text">✅ Delivered</span>';
+                } else {
+                    alert("Error updating order status.");
+                }
+            })
+            .catch(error => console.error("Error:", error));
+        });
+    });
+});
+
+
+        document.getElementById("searchOrders").addEventListener("keyup", function () {
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll(".order-row");
+
+            rows.forEach(row => {
+                let customer = row.querySelector(".order-customer").innerText.toLowerCase();
+                let status = row.querySelector(".order-status").innerText.toLowerCase();
+                let orderNumber = row.cells[0].innerText.toLowerCase(); // Order number
+
+                if (customer.includes(filter) || status.includes(filter) || orderNumber.includes(filter)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", async function () {
+    const today = new Date();
+    let earliestOrderDate = await getEarliestOrderDate(); // Fetch the first order date
+    earliestOrderDate = earliestOrderDate ? new Date(earliestOrderDate) : today; // Default to today if no orders exist
+
+    // Format dates to YYYY-MM-DD
+    const formattedToday = today.toISOString().split("T")[0];
+    const formattedEarliest = earliestOrderDate.toISOString().split("T")[0];
+
+    // Set default values for date inputs
+    document.getElementById("startDate").value = formattedEarliest;
+    document.getElementById("endDate").value = formattedToday;
+
+    // Prevent invalid date selection
+    document.getElementById("startDate").setAttribute("max", formattedToday);
+    document.getElementById("endDate").setAttribute("max", formattedToday);
+    document.getElementById("endDate").setAttribute("min", formattedEarliest);
+
+    fetchSalesData(); // Fetch data from the earliest available date
+});
+
+// Prevent selecting an end date before the start date
+document.getElementById("startDate").addEventListener("change", function () {
+    document.getElementById("endDate").setAttribute("min", this.value);
+});
+
+document.getElementById("endDate").addEventListener("change", function () {
+    document.getElementById("startDate").setAttribute("max", this.value);
+});
+
+async function getEarliestOrderDate() {
+    try {
+        const response = await fetch("/api/orders/earliest-order");
+        const data = await response.json();
+        return data?.earliestDate || null;
+    } catch (error) {
+        console.error("Error fetching earliest order date:", error);
+        return null;
+    }
+}
+
+async function fetchSalesData() {
+    const startDate = document.getElementById("startDate").value;
+    const endDate = document.getElementById("endDate").value;
+
+    let url = `/api/orders/sales-data?startDate=${startDate}&endDate=${endDate}`;
+
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        let labels = [], sales = [], units = [], orders = [];
+
+        if (data.length === 0) {
+            console.log("No sales data available.");
+            document.getElementById("totalOrders").innerText = "0";
+            document.getElementById("unitsSold").innerText = "0";
+            document.getElementById("totalRevenue").innerText = "₹0.00";
+            updateChart([], [], [], []);
+            return;
+        }
+
+        data.forEach(order => {
+            labels.push(order._id);
+            sales.push(order.totalSales);
+            units.push(order.unitsSold);
+            orders.push(order.orderCount);
+        });
+
+        updateChart(labels, sales, units, orders);
+
+        const totalOrders = orders.reduce((sum, value) => sum + value, 0);
+        const totalUnits = units.reduce((sum, value) => sum + value, 0);
+        const totalRevenue = sales.reduce((sum, value) => sum + value, 0).toFixed(2);
+
+        document.getElementById("totalOrders").innerText = totalOrders;
+        document.getElementById("unitsSold").innerText = totalUnits;
+        document.getElementById("totalRevenue").innerText = `₹${totalRevenue}`;
+    } catch (error) {
+        console.error("Error fetching sales data:", error);
+    }
+}
+
+
+
+
+function updateChart(labels, sales, units, orders) {
+    const ctx = document.getElementById("salesChart").getContext("2d");
+
+    // Ensure the previous chart is destroyed before creating a new one
+    if (window.salesChart instanceof Chart) {
+        window.salesChart.destroy();
+    }
+
+    window.salesChart = new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [
+                { label: "Total Sales", data: sales, borderColor: "blue", fill: false },
+                { label: "Units Sold", data: units, borderColor: "green", fill: false },
+                { label: "Orders", data: orders, borderColor: "red", fill: false }
+            ],
+        },
+    });
+}
+
+
+
+// Fetch and update chart on page load
+fetchSalesData();
+
+
+
+    </script>
+</body>
+</html>

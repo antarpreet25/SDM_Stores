@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDMS</title>
+    <link rel="stylesheet" href="registerStyle.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://kit.fontawesome.com/00c41309a5.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="outer-div">
+        <div class="in-seem">
+                <div class="login-hidden-div" id="login-hidden-div">
+                    <h1 class="login-hidden-txt">Already a member?</h1><br><br><br><br>
+                    <h5 class="login-hidden-txt2">Enter your Login Credentials and continue shopping!</h5><br><br><br><br><br>
+                    <button type="submit" class="hidden-btn" onclick="signupShow()">LOG IN</button>
+                </div>
+                <div class="signup-hidden-div" id="signup-hidden-div">
+                    <h1 class="signup-hidden-txt">Not a member?</h1><br><br><br><br>
+                    <h5 class="signup-hidden-txt2">Enter your Personal Deatils and start your journey with us!</h5><br><br><br><br><br>
+                    <button type="submit" class="hidden-btn" onclick="loginShow()">SIGN UP</button>
+                </div>
+        </div>
+        
+        <div class="in-seem-card">
+            <div class="login-div" id="login-div">
+                <h1 class="login-txt">Log In</h1><br><br>
+                <form action="/login" method="post">
+                    <div class="form-floating mb-3 login-email">
+                        <input name="email" type="email" class="form-control" id="login-email" placeholder="name@example.com" required>
+                        <label for="login-email">Email address</label>
+                        <div class="invalid-feedbac" id="login-email-error">Please enter a valid email address.</div>
+                    </div>
+                    <div class="form-floating login-pass">
+                        <input name="password" type="password" class="form-control login-password" id="login-password" placeholder="Password" required>
+                        <label for="login-password">Password</label>
+                        <button class="icons" onclick="eyeToggle()">
+                            <i class="fa-solid fa-eye" id="fa-eye"></i>
+                        </button>
+                        <button class="icons" onclick="eyeToggle()">
+                            <i class="fa-solid fa-eye-slash" id="fa-eye-slash"></i>
+                        </button>
+                        <div class="invalid-feedbac" id="login-password-error">Password must be at least 6 characters.</div>
+                    </div>
+                    <a class="forgot-pass" id="forgot-pass" href="http://">Forgot Password?</a><br>
+                    <button type="submit" class="login-btn" onclick="validateLoginForm()">LOGIN</button>
+                </form>
+            </div>
+            <div class="signup-div" id="signup-div">
+                <h1 class="login-txt">Sign Up</h1><br><br>
+                <form action="/signup" method="post">
+                    <div class="form-floating mb-3 login-email">
+                        <input name="email" type="email" class="form-control" id="signup-email" placeholder="name@example.com" required>
+                        <label for="signup-email">Email address</label>
+                        <div class="invalid-feedbac" id="signup-email-error">Please enter a valid email address.</div>
+                    </div>
+                    <div class="form-floating login-pass">
+                        <input name="password" type="password" class="form-control" id="signup-password" placeholder="Password" required>
+                        <label for="signup-password">Password</label>
+                        <button class="icons" onclick="eyeToggle2()">
+                            <i class="fa-solid fa-eye" id="fa-eye2"></i>
+                        </button>
+                        <button class="icons" onclick="eyeToggle2()">
+                            <i class="fa-solid fa-eye-slash" id="fa-eye-slash2"></i>
+                        </button>
+                        <div class="invalid-feedbac" id="signup-password-error">Password must be at least 6 characters.</div>
+                    </div>
+                    <p></p>
+                    <button type="submit" class="login-btn signup-btn" onclick="validateSignupForm()">SIGN UP</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+
+
+    <script>
+        function focusShow(input,eye,eye_slash) {
+            var input = document.getElementById(input);
+            var eye = document.getElementById(eye);
+            var eye_slash = document.getElementById(eye_slash);
+
+
+            input.addEventListener("focus", () => {
+                eye_slash.style.display = "block";
+                eye_slash.style.opacity = "1";
+            });
+            eye_slash.addEventListener("mousedown", (e) => e.preventDefault());
+            
+            input.addEventListener("blur", () => {
+                eye_slash.style.display = "none";
+                eye_slash.style.opacity = "0";
+                eye.style.display = "none";
+                eye.style.opacity = "0";
+            });
+            eye.addEventListener("mousedown", (e) => e.preventDefault());
+
+        }
+        focusShow("login-password","fa-eye","fa-eye-slash");
+
+
+        function eyeToggle() {
+            var input = document.getElementById("login-password");
+            var eye = document.getElementById("fa-eye");
+            var eye_slash = document.getElementById("fa-eye-slash");
+
+            if(input.type == "password"){
+                input.type = "text";
+                eye.style.display = "block";
+                eye.style.opacity = "1";
+                eye_slash.style.display = "none";
+                eye_slash.style.opacity = "0";
+            }else{
+                input.type = "password";
+                eye.style.display = "none";
+                eye.style.opacity = "0";
+                eye_slash.style.display = "block";
+                eye_slash.style.opacity = "1";
+            }
+        }
+
+        function loginShow() {
+            const signupDiv = document.getElementById("signup-div");
+            const loginDiv = document.getElementById("login-div");
+            const loginHiddenDiv = document.getElementById("login-hidden-div");
+            const signupHiddenDiv = document.getElementById("signup-hidden-div");
+
+            signupDiv.style.display = "block";
+            signupHiddenDiv.style.display = "none";
+
+            loginDiv.style.display = "none";
+            loginHiddenDiv.style.display = "block";
+
+            signupDiv.classList.add("slide-left");
+            loginHiddenDiv.classList.add("slide-right");
+
+            setTimeout(() => {
+                signupDiv.classList.remove("slide-left");
+                loginHiddenDiv.classList.remove("slide-right");
+            }, 300); 
+        }
+
+        function signupShow() {
+            const signupDiv = document.getElementById("signup-div");
+            const loginDiv = document.getElementById("login-div");
+            const loginHiddenDiv = document.getElementById("login-hidden-div");
+            const signupHiddenDiv = document.getElementById("signup-hidden-div");
+
+            loginDiv.style.display = "block";
+            loginHiddenDiv.style.display = "none";
+
+            signupDiv.style.display = "none";
+            signupHiddenDiv.style.display = "block";
+
+            loginDiv.classList.add("slide-left");
+            signupHiddenDiv.classList.add("slide-right");
+
+            setTimeout(() => {
+                loginDiv.classList.remove("slide-right");
+                signupHiddenDiv.classList.remove("slide-left");
+            }, 300); 
+        }
+
+        
+        function validateLoginForm() {
+            var email = document.getElementById("login-email");
+            var password = document.getElementById("login-password");
+            var emailError = document.getElementById("login-email-error");
+            var passwordError = document.getElementById("login-password-error");
+            var forgotPass = document.getElementById("forgot-pass");
+
+            var valid = true;
+
+            // Email validation
+            if (!email.value || !/\S+@\S+\.\S+/.test(email.value)) {
+                email.classList.add("is-invalid");
+                emailError.style.opacity = "1";
+                valid = false;
+            } else {
+                email.classList.remove("is-invalid");
+                emailError.style.opacity = "0";
+            }
+            
+
+            // Password validation
+            if (!password.value || password.value.length < 6) {
+                password.classList.add("is-invalid");
+                passwordError.style.opacity = "1";
+                valid = false;
+            } else {
+                password.classList.remove("is-invalid");
+                passwordError.style.opacity = "0";
+            }
+
+
+            return valid;
+        }
+
+        function validateSignupForm() {
+            var email = document.getElementById("signup-email");
+            var password = document.getElementById("signup-password");
+            var emailError = document.getElementById("signup-email-error");
+            var passwordError = document.getElementById("signup-password-error");
+
+            var valid = true;
+
+            // Email validation
+            if (!email.value || !/\S+@\S+\.\S+/.test(email.value)) {
+                email.classList.add("is-invalid");
+                emailError.style.opacity = "1";
+                valid = false;
+            } else {
+                email.classList.remove("is-invalid");
+                emailError.style.opacity = "0";
+            }
+
+            // Password validation
+            if (!password.value || password.value.length < 6) {
+                password.classList.add("is-invalid");
+                passwordError.style.opacity = "1";
+                valid = false;
+            } else {
+                password.classList.remove("is-invalid");
+                passwordError.style.opacity = "0";
+            }
+
+            return valid;
+        }
+
+
+
+    //     function login() {
+    //     const email = document.getElementById("login-email").value;
+    //     const password = document.getElementById("login-password").value;
+
+    //     if (email === "admin@gmail.com" && password === "admin123") {
+    //         localStorage.setItem("user", "admin");  // Store admin session
+    //         window.location.href = "dashboard.html";  // Redirect Admin  
+    //     } 
+    //     else if (email === "user@gmail.com" && password === "user123") {
+    //         localStorage.setItem("user", "customer");  // Store customer session
+    //         window.location.href = "user.html";  // Redirect Customer
+    //     } 
+    //     else {
+    //         alert("Invalid username or password!");  // Show error for wrong credentials
+    //     }
+    // }
+
+    // // Automatically log users in if they revisit
+    // window.onload = function() {
+    //     const user = localStorage.getItem("user");
+    //     if (user === "admin") {
+    //         window.location.href = "dashboard.html";
+    //     } else if (user === "customer") {
+    //         window.location.href = "user.html";
+    //     }
+    // };
+
+        
+    </script>
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="UserStyle.css">
+    <link rel="stylesheet" href="BumperStyle.css">
+    <script src="https://kit.fontawesome.com/00c41309a5.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <nav class="container-fluid navbar top-bar">
+    <div class="container-fluid nav-div row justify-content-around">
+        <!-- Logo Section -->
+        <div class="col-3 img-div text-center">
+            <img src="Images/logo.jpg" alt="Logo">
+        </div>
+        <div class="col-3 text-center brand-text">
+            <a href="/user"><h1 class="logo-txt">SDMS</h1></a>
+        </div>
+        <!-- Navigation Icons -->
+        <div class="col-3 icons">
+            <div class="row">
+                <div class="col icon-with-dropdown">
+                    <i class="fa-sharp fa-solid fa-car-side" id="house" onclick="toggleDropdown(event)"></i>
+                    <div class="dropdown">
+                        <a href="#">Home Option 1</a>
+                        <a href="#">Home Option 2</a>
+                    </div>
+                </div>
+                <div class="col icon-with-dropdown">
+                    <i class="fa-solid fa-magnifying-glass" id="search" onclick="toggleDropdown(event)"></i>
+                    <div class="dropdown">
+                        <a href="#">Search Option 1</a>
+                        <a href="#">Search Option 2</a>
+                    </div>
+                </div>
+                <div class="col icon-with-dropdown">
+                    <i class="fa-solid fa-cart-shopping" id="cart" onclick="toggleDropdown(event)"></i>
+                    <div class="dropdown">
+                        <a href="#">Cart Option 1</a>
+                        <a href="#">Cart Option 2</a>
+                    </div>
+                </div>
+                <div class="col icon-with-dropdown">
+                    <i class="fa-solid fa-user" id="user" onclick="toggleDropdown(event)"></i>
+                    <div class="dropdown">
+                        <a href="#">Profile</a>
+                        <a href="#">Settings</a>
+                        <a href="#">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </nav>
+
+    <div class="container parts_div">
+        <h1>OEM Parts</h1>
+        <div id="parts-list"></div>
+    </div>
+
+
+    <script>
+        function toggleDropdown(event) {
+            const iconWithDropdown = event.target.closest('.icon-with-dropdown');
+            const dropdown = iconWithDropdown.querySelector('.dropdown');
+
+            const allDropdowns = document.querySelectorAll('.dropdown');
+            allDropdowns.forEach(d => {
+                if (d !== dropdown) d.style.display = 'none';
+            });
+
+            // Toggle current dropdown
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function (event) {
+            if (!event.target.closest('.icon-with-dropdown')) {
+                document.querySelectorAll('.dropdown').forEach(d => (d.style.display = 'none'));
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+    const parts = [
+        {
+            title: "BUMPER FASCIA FRONT",
+            price: "€2,596.00",
+            mrp: "€2,850.00",
+            brand: "MAHINDRA",
+            code: "2302A...0070N",
+            fulfilledBy: "boodmo's Choice"
+        },
+        {
+            title: "COVER-FR BUMPER",
+            price: "€2,509.00",
+            mrp: "€2,676.00",
+            brand: "MOBIS (Hyundai, Kia)",
+            code: "865...V000",
+            fulfilledBy: "boodmo's Choice"
+        },
+        {
+            title: "EXTENSION SUB ASSY",
+            price: "€1,945.00",
+            mrp: "€2,098.00",
+            brand: "Toyota / Lexus",
+            code: "5210...B010",
+            fulfilledBy: "Free Delivery"
+        },
+        {
+            title: "FRONT BUMPER;INNER",
+            price: "€463.00",
+            mrp: "€563.00",
+            brand: "TATA",
+            code: "5424...06388",
+            fulfilledBy: "Best Offer"
+        },
+        {
+            title: "COVER, LH, CARBON BLACK (WITH FRONT FASCIA - LEVEL 1, WITH FRONT PARKING AID)",
+            price: "€1,639.00",
+            mrp: "€1,825.00",
+            brand: "FORD",
+            code: "GNTZ...957EB",
+            fulfilledBy: "Best Offer"
+        },
+        {
+            title: "CORNER BUMPER FRONT LH",
+            price: "€666.00",
+            mrp: "€790.00",
+            brand: "TATA",
+            code: "2704...08301",
+            fulfilledBy: "-10%"
+        }
+    ];
+
+    const partsList = document.getElementById('parts-list');
+
+    parts.forEach(part => {
+        const partItem = document.createElement('div');
+        partItem.className = 'part-item';
+        partItem.innerHTML = `
+            <h2>${part.title}</h2>
+            <p><strong>${part.price}</strong></p>
+            <p>MRP: ${part.mrp}</p>
+            <p>${part.brand}</p>
+            <p>${part.code}</p>
+            <p>Fulfilled by: ${part.fulfilledBy}</p>
+        `;
+        partsList.appendChild(partItem);
+    });
+});
+
+    </script>
+
+</body>
+</html>

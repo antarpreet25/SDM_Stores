@@ -1,0 +1,165 @@
+Unit Testing
+
+Unit Testing is a software testing technique where different modules are tested individually.
+This is performed during the development phase of the project. There are several tools for Unit Testing like Jest, Mocha, Chai, etc. This is to ensure each component or function functions properly as it may be an input to some other component. Any errors in a particular module can result in the other module not operating as expected.
+
+1. Access Authentication and Session Handling:
+Successful login(testing if correct login credentials are entered).
+Failed Login(testing with wrong/unregistered credentials).
+Admin Login Validation(testing if admins are able to login through the provided credentials).
+Session Creation on Login(Ensuring session is created when a user logs in to the system).
+Session Destroy on Logout(Checking if session is destroyed on logout and all the session variables necessary for cross-session use are stores in the database like wish list, cart).
+
+2. Categories and Product Display
+Checking if Product details are properly fetched from the database.
+Checking if Category details are properly fetched from the Category Model.
+Ensuring if the imagePath stores the correct URL for the image.
+If images are stored in a public folder(public/Images) then ensure server.js serves them as static app.use(express.static("public"));
+
+3. Cart & Wish-list
+Add/Remove buttons are functioning as expected.
+Clearing the Cart after checkout
+Products in the Wish-list & Cart are stored in the database on logout and loaded again on re-login.
+
+4. Order Management
+Placing an order sends an email.
+Placing an order updates the stock for the products in cart.
+MongoDB auto-increments orderNumber on creation.
+Each order has a unique orderNumber.
+
+5. Payment Gateway
+Ensure Razorpay order creation returns valid order ID.
+Verify payment credit or not.
+Verify payment details entered.
+
+
+
+Integration Testing
+
+Integration Testing is another software technique where 2 or more modules are tested together or simultaneously. This is to ensure the modules that run individually must also function properly as a whole project. Integrating one module into should hinder the working of the any of the two modules.
+
+
+1. Authentication & Sessioon Handling
+Test login/logout with sessions.
+Ensure authorized users only get the access to admin dashboard.
+The users trying to access a particular page on the website through URL should not be granted access if they are not logged in.
+
+2. Cart & Checkout
+Check if the products retain in the cart after logout or reload.
+Check if the cart is emptied after successful order placement.
+Verify that order confirmation is received on the correct emailID.
+
+3. Payment Gateway
+Check if the Payment is processed.
+Check if the Page is redirected to intended pages on payment success/failure.
+
+4. Admin Dashboard
+Ensure sales chart for the earliest order or order in the past 25 days: whichever is earlier, is generated properly on page load.
+When admins update the order status to "Delivered", it must be reflected in the database.
+Adding/Removing a product to/from stock must be updated in the Product Schema's Quantity.
+Ensure search and sort filters are functioning properly.
+
+
+
+Beta Testing
+
+Beta Testing is the final phase of software testing before the product is officially live or deployed. Here, the Software Product is tested with real world entities in real-world environment. A Beta Version of the project is released for real end users to use, find bugs, observe behavior and provide feedbacks. This helps in improving the project before it's final release in public.
+
+1. Payment Processing
+Ensure that the RazorPay transactions work correctly with different payment methods.
+Even if the transaction fails, it must be handled and the page must be redirected correctly.
+
+2. User Navigation
+Identify any confusing elements or components that require some prior knowledge to be used.
+
+3. Performance under Load 
+Observe the behavior of the website on higher load when multiple users are trying to access the same functionality at the same time.
+Identify any response delays and try to improve them.
+
+Testing Approach for this Project
+
+1. Beta Testers: Invite real end users to test the working flow of the project.
+
+2. Provide Test Scenarios & Actions: Ask testers to use the functionalities in the website. Ask them to make valid as well as incorrect requests(like failed payments) to observe changes.
+
+3. Collect Feedback: The feedback provided by real users can be used to learn about their expectations with the website and make related changes before the official version is out.
+
+4. Monitor & Fix Bugs: Track issues using error and Network logs. Ensure that the API calls are fetched and fulfilled properly. 
+
+
+
+Modifications and Continual Improvement
+
+To ensure long-term survival and success of the business in the competitive market, implementing modifications and Continual Improvement is a growing need.
+
+Modifications(Immediate Enhancements)
+
+1. UI/UX 
+Advanced Search & Filtering: Dynamic searching with autocomplete and filtering based on multiple parameters(price, brand, car model).
+Dark Mode: Allow users to switch between display modes.
+Product Comparison: Users must be able to compare multiple products site-wide.
+
+2. Security and Authentication
+2-Factor Authentication: Enhance security with OTP verification for login.
+Sign in with Google: Integrate "Sign in with Google" feature to verify email before registration.
+Rate Limiting: Prevent security breaches and unauthorized access by limiting failed login attempts.
+
+3. Admin Dashboard Enhancements
+Automated Low-Stock Alerts: Notify admins when stock levels are below a pre-defined threshold.
+Bulk Product Upload: Enable to add stock by importing CSV files.
+
+Continual Improvement(Long-Term Enhancements)
+
+1. AI & Automation
+AI Powered Recommendations: Provide recommendations based on user preferences and behavior.
+Social Media Marketing: Product Advertisements based on user's search history and browsing pattern.
+
+2. Marketing & Customer Engagement
+Loyalty Rewards
+Referral System
+Email Marketing Automation
+
+3. Market Expansion
+Seller Central: Allow multiple third-party vendors and sellers to sell on your website.
+Global Shipping
+Foreign Currency Acceptance
+
+
+
+
+
+
+
+Chap 6
+
+Conclusion
+
+This E-Commerce And Resource Planning website for SDMS successfully implements user authentication, product management, cart & wishlist operations, order processing, inventory management, and Razorpay payment gateway integration. The system offers a user-friendly shopping experience and provides a secure checkout experience. The admin dashboard facilitates order tracking, inventory management, and data visualization through pivot charts.
+
+Using MongoDB, Node.js, Express.js, and Razorpay stack, the site ensures flexibility, scalability, and safe processing of transactions. The site also includes session management to make sure users' carts and wish-lists are retained across multiple sessions.
+
+As a whole, the project shows the primary functions necessary for an online store system.
+
+
+Limitations of the Project
+
+Despite featuring a variety of functionality and implementing multiple technologies, with the expansion in knowledge and in-flow of sufficient funds this website can be enhanced further more. The Limitations to this Deployed Project are:
+
+1. Limited Payment Options: Currently the website only supports Razorpay for secure transactions. Integrating more payment options like PayPal, Stripe, etc can result in widespread usability.
+
+2. Baseline Security: At present, the website incorporates authentication through mere database matches. Other approaches like 2-Factor Authentication, Captcha or OTP Verification can increase security.
+
+3. No Order Tracking: Live Tracking of orders and real-time shipment updates are not available for the time being.
+
+4. Real-Time Cart Updates: The cart/wish-list is updated on login/logout. Real time updating can be implemented using WebSockets.
+
+5. AI based Recommendation: Product recommendations based on personalized preferences and user behavior can enhance brand reach and user experience.
+
+Future Scope of the Project 
+
+"Future Enhancements"
+
+
+
+
+

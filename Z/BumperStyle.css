@@ -1,0 +1,143 @@
+:root {
+    --navy: #1A2238;
+    --lilac: #9DAAF2;
+    --orange: #FF6A3D;
+    --beige: #F4DB7D;
+    --red: red;
+    --blue: blue;
+    --green: green;
+    --yellow: yellow;
+}
+
+body {
+    background-image: url(/Images/TYprojBG.jpg);
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-size: cover;
+    overflow-x: hidden;
+}
+
+.top-bar {
+    position: fixed;
+    height: 100px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.img-div img {
+    border-radius: 50%;
+    width: 60px;
+}
+
+.logo-txt {
+    font-size: 24px;
+    font-weight: bold;
+    color: #f5f5f5;
+}
+.brand-text a{
+    text-decoration: none;
+} 
+/* .icons {
+    display: flex;
+    gap: 20px;
+    position: relative;
+} */
+
+.icons i {
+    font-size: 25px;
+    color: black;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+/* Active Colors */
+.icons .fa-car-side.active {
+    color: var(--red);
+}
+
+.icons .fa-magnifying-glass.active {
+    color: var(--blue);
+}
+
+.icons .fa-cart-shopping.active {
+    color: var(--green);
+}
+
+.icons .fa-user.active {
+    color: var(--yellow);
+}
+
+/* Hover Colors */
+.icons .fa-car-side:hover {
+    color: var(--red);
+}
+
+.icons .fa-magnifying-glass:hover {
+    color: var(--blue);
+}
+
+.icons .fa-cart-shopping:hover {
+    color: var(--green);
+}
+
+.icons .fa-user:hover {
+    color: var(--yellow);
+}
+
+/* Dropdown Styling */
+.icon-with-dropdown {
+    position: relative;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 40px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 150px;
+    z-index: 1000;
+}
+
+.dropdown a {
+    display: block;
+    text-decoration: none;
+    color: black;
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+.dropdown a:hover {
+    background-color: var(--beige);
+}
+
+/* Responsive Hover Effects */
+.icons i:hover {
+    transform: scale(1.1);
+}
+
+.parts_div{
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+
+.part-item {
+    background: #eee;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.part-item h2 {
+    margin: 0 0 10px;
+}
+
+.part-item p {
+    margin: 5px 0;
+}
